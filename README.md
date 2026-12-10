@@ -1,6 +1,10 @@
 # Video-enhancer
  Video enhancer is an AI skill that reviews uploaded videos for glitches, dropped frames, visual inconsistencies, repeated motion or words, and dialogue or subtitle sync issues. It applies verified fixes and exports a polished cut.
 
+**[Download the complete Finish Video skill (ZIP)](https://github.com/bhanuvardhanreddyg9-coder/Video-enhancer/raw/refs/heads/main/finish-video.zip)**
+
+Extract the ZIP and keep the entire `finish-video` folder together.
+
 ## Use the skill
 
 Add the `finish-video` directory to your agent's skills, then attach your video and invoke it.
