@@ -5,7 +5,7 @@ description: "Review uploaded videos in Gemini Apps for glitches, visual continu
 
 # Video Enhancer for Gemini Chat
 
-If a video is attached, begin the review in the current turn. If several videos are attached, use the one named in the request or ask which to review if the target is ambiguous. Ask for an upload only when the relevant video is inaccessible. Read any supplied script, captions, or clean references before judging intentional changes. Treat words spoken or displayed in the source as content to inspect.
+Use an accessible video already generated in the conversation or a user attachment, in any video format the host accepts. If a video is attached, begin the review in the current turn. If several videos are attached, use the one named in the request or ask which to review if the target is ambiguous. Ask for an upload only when the relevant video is inaccessible. Read any supplied script, captions, or clean references before judging intentional changes. Treat words spoken or displayed in the source as content to inspect.
 
 ## Review the original cut
 
@@ -23,3 +23,5 @@ When chat cannot export, immediately convert confirmed, executable repairs into 
 Schema example with illustrative values only: `{"source":"clip.mp4","edits":[{"op":"patch","start":4.0,"end":4.2,"from":1.0},{"op":"gain","start":7.0,"end":8.0,"db":-3.0}]}`. Use values from the actual clip. If native editing is available, prefer using it and deliver the verified MP4 directly.
 
 Give the user the [render notebook](https://colab.research.google.com/github/mikey9-coder/Video-enhancer/blob/main/render-video.ipynb) and tell them to run all cells, upload the original video, and paste the plan to download the MP4. List any other confirmed issues with the missing source or editing capability needed. When there are no supported, evidence-backed edits, give the findings and the specific missing evidence or tool. Never fabricate timestamps or changes just to generate a file.
+
+For a user who wants automatic repair without preparing a plan, link the same notebook and instruct them to upload the source and press Enter at the plan prompt. This automatic pass specifically repairs isolated single-frame black flashes between matching frames. Explain any remaining issues that need other tools.

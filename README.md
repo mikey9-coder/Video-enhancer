@@ -2,6 +2,10 @@
 
 Video Enhancer reviews videos for glitches, continuity errors, repeated movement or words, image quality, and dialogue or subtitle sync. It can return a finished video when the AI tool can access the original media, edit it, and export the full timeline.
 
+**Install and use:** Download the [rendering skill](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer.zip) in a terminal-enabled AI agent, attach your video (or select a generated clip the agent can access), and say **“Find and fix errors in this video and return the edited file.”** Each person supplies their own video. The automatic pass replaces isolated single-frame black flashes between closely matching frames. The agent continues reviewing other defects using its available tools.
+
+**[One-upload repair in Colab](https://colab.research.google.com/github/mikey9-coder/Video-enhancer/blob/main/render-video.ipynb)** is available for chats without an editor. Run all cells, upload the source, and press Enter at the optional plan prompt. Compatible inputs include MOV and MP4. When a flash qualifies, the notebook returns a repaired MP4. When none qualify, it returns the original.
+
 **[Open the copy-and-paste prompt](VIDEO-ENHANCER-PROMPT.md)** for any AI chat that accepts instructions. Paste it into the chat, then attach the video or provide the media the chat supports. This path needs no skill installer.
 
 | Where you work | Start here | What to expect |

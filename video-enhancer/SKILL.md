@@ -5,6 +5,10 @@ description: "Inspect and repair an uploaded video, animation, Short, or rough c
 
 # Video Enhancer
 
+Use the video the current user attaches, or an accessible generated video from the same conversation. Accept any locally decodable video container. Obtain the actual media through the host’s attachment or export tools. A generation prompt or still preview alone is insufficient for full-timeline repairs.
+
+When the user requests automatic repair, run `python3 scripts/auto_repair.py INPUT NEW_OUTPUT.mp4` against the source. It repairs isolated black flashes between matching frames and reports whether it exported a new cut. Check the changed sections against the original for intentional effects. Continue the full audit below for other problems, including when this pass finds nothing or the input needs a different editor. Base further edits on the best verified cut.
+
 1. Locate the uploaded video or project and any supplied narration, captions, scripts, or clean shots. Ask for the video only when no source is accessible. Work on a copy. Use the user's requested runtime, framing, style, language, voice, and output specs as constraints. Match the source when no change is requested. Keep deliberate pauses, repetitions, titles, transitions, and motion.
 2. Run the technical scan and interpret its candidates against the footage.
 
