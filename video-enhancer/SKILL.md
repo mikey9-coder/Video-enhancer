@@ -1,9 +1,9 @@
 ---
-name: finish-video
+name: video-enhancer
 description: "Inspect and repair an uploaded video, animation, Short, or rough cut. Use when asked to fix glitches, visual continuity, changing buildings or clothes, disappearing or incorrect text, dropped frames, repeated motion or words, lip-sync or subtitle lag, resolution or sharpness drops, and uneven dialogue delivery. Render and verify an edited video when media and tools allow."
 ---
 
-# Finish Video
+# Video Enhancer
 
 1. Locate the uploaded video or project and any supplied narration, captions, scripts, or clean shots. Ask for the video only when no source is accessible. Work on a copy. Use the user's requested runtime, framing, style, language, voice, and output specs as constraints. Match the source when no change is requested. Keep deliberate pauses, repetitions, titles, transitions, and motion.
 2. Run the technical scan and interpret its candidates against the footage.

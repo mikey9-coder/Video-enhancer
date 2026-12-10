@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Enhancer"
+  short_description: "Find and repair glitches in an uploaded video"
+  default_prompt: "Use $video-enhancer to check my uploaded video, fix confirmed problems, and return the finished cut."

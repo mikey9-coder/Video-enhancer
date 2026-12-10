@@ -1,4 +1,0 @@
-interface:
-  display_name: "Finish Video"
-  short_description: "Find and repair glitches in an uploaded video"
-  default_prompt: "Use $finish-video to check my uploaded video, fix confirmed problems, and return the finished cut."
