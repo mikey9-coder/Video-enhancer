@@ -1,14 +1,23 @@
 # Video Enhancer
 
-Video Enhancer is an AI skill that reviews uploaded videos for glitches, dropped frames, visual inconsistencies, repeated motion or words, and dialogue or subtitle sync issues. It applies verified fixes and exports a polished cut.
+Video Enhancer reviews uploaded videos for glitches, continuity, repeated movement or words, image quality, and dialogue or subtitle sync. Choose a download based on where you want to use it.
 
-**[Download the complete Video Enhancer skill (ZIP)](https://github.com/bhanuvardhanreddyg9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer.zip)**
+| Where you work | Download | Output |
+| --- | --- | --- |
+| Gemini Chat | [Video Enhancer for Gemini Chat (ZIP)](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer-gemini.zip) | A timestamped review and a repair brief ready for a rendering agent |
+| Codex or another agent with a terminal and FFmpeg | [Video Enhancer with FFmpeg tools (ZIP)](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer.zip) | Technical checks, supported repairs, and a verified full-length export when the source and tools allow it |
 
-Extract the ZIP and keep the entire `video-enhancer` folder together.
+## Gemini Chat
 
-## Use the skill
+Open **Skills**, choose **Create → Upload**, and select `video-enhancer-gemini.zip`. It contains `SKILL.md` at the root and requires no bundled executables. Attach the original video in chat and invoke **Video Enhancer for Gemini Chat**.
 
-Add the `video-enhancer` directory to your agent's skills, then attach your video and invoke it.
+> Review this video now. If this chat can't export the full cut, give me the timestamped repairs and a brief I can hand to a rendering agent.
+
+A Gemini Chat skill can guide the review. A full-length render requires an environment that can edit and export the complete timeline. To get a finished MP4, give the original video and the brief to a rendering agent with FFmpeg. You can also start directly with the rendering edition.
+
+## Rendering with Codex or a terminal-enabled agent
+
+Extract the rendering ZIP and install the entire `video-enhancer` directory as an agent skill. The agent needs access to the uploaded video, Python, FFmpeg, and FFprobe.
 
 > Use $video-enhancer to check this video, fix confirmed glitches and dialogue issues, and return the finished cut. Keep the original runtime and framing.
 
