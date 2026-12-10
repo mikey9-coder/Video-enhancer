@@ -1,11 +1,21 @@
 # Video Enhancer
 
-Video Enhancer reviews uploaded videos for glitches, continuity, repeated movement or words, image quality, and dialogue or subtitle sync. Choose a download based on where you want to use it.
+Video Enhancer reviews videos for glitches, continuity errors, repeated movement or words, image quality, and dialogue or subtitle sync. It can return a finished video when the AI tool can access the original media, edit it, and export the full timeline.
 
-| Where you work | Download | Output |
+**[Open the copy-and-paste prompt](VIDEO-ENHANCER-PROMPT.md)** for any AI chat that accepts instructions. Paste it into the chat, then attach the video or provide the media the chat supports. This path needs no skill installer.
+
+| Where you work | Start here | What to expect |
 | --- | --- | --- |
-| Gemini Chat | [Video Enhancer for Gemini Chat (ZIP)](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer-gemini.zip) | A timestamped review and a repair brief ready for a rendering agent |
-| Codex or another agent with a terminal and FFmpeg | [Video Enhancer with FFmpeg tools (ZIP)](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer.zip) | Technical checks, supported repairs, and a verified full-length export when the source and tools allow it |
+| AI chat without skill imports | [Copy-and-paste prompt](VIDEO-ENHANCER-PROMPT.md) | Reviews accessible media, edits when tools permit, or gives a repair brief |
+| Claude or another Agent Skills importer that expects a skill folder | [Portable skill ZIP](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer-portable.zip) | The same workflow as a script-free skill |
+| Gemini Chat | [Gemini Chat ZIP](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer-gemini.zip) | A timestamped review and a repair brief when the chat cannot export |
+| Codex, Gemini CLI, or another terminal-enabled agent with Python and FFmpeg | [Rendering skill ZIP](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer.zip) | Technical checks, supported repairs, and a full export when tools and source material permit |
+
+A skill supplies instructions. Each AI tool determines which files it can read, which tools it can run, and which outputs it can return. With stills or a transcript, the review covers the available material. A full-length export needs media editing and file output. The archives and FFmpeg tools were checked locally. Native import and end-to-end rendering vary by platform and have not been tested across all listed products.
+
+## Claude and other Agent Skills importers
+
+In Claude, [enable file creation and upload a custom skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) under **Customize → Skills**. Upload the portable ZIP as-is. In other Agent Skills hosts, extract it and add the `video-enhancer-portable` folder according to that host's instructions. If a chat cannot open the original MP4, supply timestamped frames and a transcript for a partial review or use the terminal-enabled edition.
 
 ## Gemini Chat
 
