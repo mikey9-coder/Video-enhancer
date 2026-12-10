@@ -7,7 +7,7 @@ import subprocess
 from render_plan import probe, render
 
 
-def flash_candidates(source):
+def scan_flashes(source):
     metadata = probe(source)
     pictures = [track for track in metadata["streams"] if track["codec_type"] == "video"
                 and not track.get("disposition", {}).get("attached_pic")]
@@ -19,6 +19,7 @@ def flash_candidates(source):
         "-show_entries", "frame=best_effort_timestamp_time", "-of", "json", str(source),
     ])
     times = [float(frame["best_effort_timestamp_time"]) for frame in json.loads(timeline)["frames"]]
+    origin = times[0] if times else 0.0
     command = ["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-i", str(source),
                "-map", f"0:{stream}", "-vf", "scale=32:18:flags=area,format=gray",
                "-fps_mode", "passthrough", "-f", "rawvideo", "-"]
@@ -36,22 +37,38 @@ def flash_candidates(source):
                 if (0.008 <= length <= 0.085 and abs(length - (start - left)) <= 0.0001
                         and sum(older) >= samples * 48 and sum(current) >= samples * 48
                         and sum(abs(a-b) for a,b in zip(older,current)) <= samples * 2):
-                    found.append({"op": "patch", "start": start, "end": stamp, "from": left})
+                    found.append({"op": "restore_frame", "frame": index - 1,
+                                  "start": round(start - origin, 6), "end": round(stamp - origin, 6)})
             older, previous = previous, current
         extra = process.stdout.read()
         if process.wait() or extra:
             raise ValueError("Video scan did not complete consistently.")
     # Repeated flashes can be an intentional transition.
-    return [edit for i,edit in enumerate(found)
+    candidates = [edit for i,edit in enumerate(found)
             if (i == 0 or edit["start"] - found[i-1]["start"] > 0.5)
             and (i+1 == len(found) or found[i+1]["start"] - edit["start"] > 0.5)]
+    return candidates, len(times)
+
+
+def flash_candidates(source):
+    return scan_flashes(source)[0]
 
 
 def auto_repair(source, destination):
     source = Path(source)
-    edits = flash_candidates(source)
+    edits, frames = scan_flashes(source)
     if edits:
-        render(source, {"source": source.name, "edits": edits}, destination)
+        targets = {edit["frame"] for edit in edits}
+
+        def verify(candidate):
+            command = ["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-i", str(candidate),
+                       "-map", "0:V:0", "-vf", "scale=1:1:flags=area,format=gray",
+                       "-fps_mode", "passthrough", "-f", "rawvideo", "-"]
+            means = subprocess.check_output(command)
+            if len(means) != frames or any(means[index] < 36 for index in targets):
+                raise ValueError("Export verification failed at the repaired frames.")
+
+        render(source, {"source": source.name, "edits": edits}, destination, verify_output=verify)
     return {"output": str(destination if edits else source), "repaired": edits}
 
 

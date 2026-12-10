@@ -5,6 +5,8 @@ description: "Inspect and repair an uploaded video, animation, Short, or rough c
 
 # Video Enhancer
 
+When invoked with a video, carry out inspection, repairs, export, and verification within the same request. Do not ask the user to prepare JSON, run scripts, give a second prompt, or convert the video to MP4. Use a generated clip already accessible in the conversation or a video placed in the workspace. Locate the installed scripts relative to this skill. If the host has a different full-timeline editor, use it for supported edits. If material is available only for playback, review it and explicitly identify the missing editing capability. Never describe a review as a completed repair.
+
 Use the video the current user attaches, or an accessible generated video from the same conversation. Accept any locally decodable video container. Obtain the actual media through the host’s attachment or export tools. A generation prompt or still preview alone is insufficient for full-timeline repairs.
 
 When the user requests automatic repair, run `python3 scripts/auto_repair.py INPUT NEW_OUTPUT.mp4` against the source. It repairs isolated black flashes between matching frames and reports whether it exported a new cut. Check the changed sections against the original for intentional effects. Continue the full audit below for other problems, including when this pass finds nothing or the input needs a different editor. Base further edits on the best verified cut.
