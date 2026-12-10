@@ -5,6 +5,8 @@ description: "Inspect and repair an uploaded video, animation, Short, or rough c
 
 # Video Enhancer
 
+Use `python3 scripts/editor.py inspect INPUT` to recognize the container and tracks. For a constant timing error, measure the same visible and audible event in seconds; run `python3 scripts/editor.py align INPUT OUTPUT.mp4 --visible V --audible A`. Check several cues before correcting the entire track. For speech-driven mouth animation on a single face shot, the optional `animate` command needs a separately configured Wav2Lip installation, its Python environment, weights, and a matching-duration speech track. Use it only for an appropriate noncommercial project and review mouth movement on the exported shot. Use the CLI directly when acting as an agent.
+
 When invoked with a video, carry out inspection, repairs, export, and verification within the same request. Do not ask the user to prepare JSON, run scripts, give a second prompt, or convert the video to MP4. Use a generated clip already accessible in the conversation or a video placed in the workspace. Locate the installed scripts relative to this skill. If the host has a different full-timeline editor, use it for supported edits. If material is available only for playback, review it and explicitly identify the missing editing capability. Never describe a review as a completed repair.
 
 Use the video the current user attaches, or an accessible generated video from the same conversation. Accept any locally decodable video container. Obtain the actual media through the host’s attachment or export tools. A generation prompt or still preview alone is insufficient for full-timeline repairs.

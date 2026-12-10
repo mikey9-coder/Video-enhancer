@@ -25,6 +25,23 @@ The repair path has been exercised with MOV, WebM, and MKV input. The output for
 
 For a chat without skill imports, use the [copy-and-paste prompt](VIDEO-ENHANCER-PROMPT.md). For a session without a full-video editor, the [Colab renderer](https://colab.research.google.com/github/mikey9-coder/Video-enhancer/blob/main/render-video.ipynb) accepts a video upload. Run all cells and press Enter at the plan prompt for automatic flash repair.
 
+## Local editor and dialogue sync
+
+The execution-enabled ZIPs include a desktop editor and a command-line interface for agents. From the extracted skill folder, run `python scripts/editor.py` for the desktop window. It needs Python with Tk, FFmpeg, FFprobe, and FFplay for preview. Open a video to inspect its detected container, codecs, dimensions, and runtime. Preview the selected source, repair isolated flashes, or export a dialogue timing correction and preview the result.
+
+Agents can perform the same work headlessly. The following example advances the first audio track by 150 ms. Substitute matching visible and audible cue times from the actual video.
+
+```bash
+python scripts/editor.py inspect input.mov
+python scripts/editor.py align input.mov aligned.mp4 --visible 1.20 --audible 1.35
+```
+
+For a chat without execution, the linked Colab notebook can perform the timing correction using a cue pair. If the original mouth makes different sounds, changing timing alone cannot recreate the lip movements. For a short single-face shot, the optional command below runs a separately installed [Wav2Lip](https://github.com/Rudrabha/Wav2Lip) inference environment. Supply its Python executable, checkpoint and aligned speech of the same duration. Its open-source release is for noncommercial use. The ZIP includes the adapter; the engine, dependencies and weights require separate installation. Review the output before compositing it back into a full cut.
+
+```bash
+python scripts/editor.py animate face.mp4 animated.mp4 --speech dialogue.wav --engine /path/to/Wav2Lip --checkpoint /path/to/wav2lip.pth --python /path/to/model-environment/python
+```
+
 ## What it checks
 
 | Check | What the skill examines |
