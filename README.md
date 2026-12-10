@@ -8,7 +8,7 @@ Video Enhancer reviews videos for glitches, continuity errors, repeated movement
 | --- | --- | --- |
 | AI chat without skill imports | [Copy-and-paste prompt](VIDEO-ENHANCER-PROMPT.md) | Reviews accessible media, edits when tools permit, or gives a repair brief |
 | Claude or another Agent Skills importer that expects a skill folder | [Portable skill ZIP](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer-portable.zip) | The same workflow as a script-free skill |
-| Gemini Chat | [Gemini Chat ZIP](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer-gemini.zip) | A timestamped review and a repair brief when the chat cannot export |
+| Gemini Chat | [Gemini Chat ZIP](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer-gemini.zip) | A JSON repair plan for supported edits and a full-length MP4 via the linked Colab renderer |
 | Codex, Gemini CLI, or another terminal-enabled agent with Python and FFmpeg | [Rendering skill ZIP](https://github.com/mikey9-coder/Video-enhancer/raw/refs/heads/main/video-enhancer.zip) | Technical checks, supported repairs, and a full export when tools and source material permit |
 
 A skill supplies instructions. Each AI tool determines which files it can read, which tools it can run, and which outputs it can return. With stills or a transcript, the review covers the available material. A full-length export needs media editing and file output. The archives and FFmpeg tools were checked locally. Native import and end-to-end rendering vary by platform and have not been tested across all listed products.
@@ -23,7 +23,7 @@ Open **Skills**, choose **Create → Upload**, and select `video-enhancer-gemini
 
 > Review this video now. If this chat can't export the full cut, give me the timestamped repairs and a brief I can hand to a rendering agent.
 
-A Gemini Chat skill can guide the review. A full-length render requires an environment that can edit and export the complete timeline. To get a finished MP4, give the original video and the brief to a rendering agent with FFmpeg. You can also start directly with the rendering edition.
+**[Render Gemini’s repairs in Google Colab](https://colab.research.google.com/github/mikey9-coder/Video-enhancer/blob/main/render-video.ipynb)**. Select **Runtime → Run all**, upload the original video, and paste the JSON plan. The notebook uses FFmpeg to apply confirmed picture replacements from clean footage in the same clip and audio gain adjustments. It checks decoding, runtime, and track count before downloading the MP4. Other repairs require a capable editor or source assets.
 
 ## Rendering with Codex or a terminal-enabled agent
 
